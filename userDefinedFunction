@@ -1,0 +1,55 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+const double PI = 3.1416;
+
+// Fungsi untuk mencari jarak 2 titik
+double distance(double x1, double y1, double x2, double y2) {
+    return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+}
+
+// Fungsi untuk memanggil fungsi distance menjadi radius lingkaran
+double radius(double x1, double y1, double x2, double y2) {
+    return distance(x1, y1, x2, y2);
+}
+
+// Fungsi untuk mencari keliling
+double circumference(double r) {
+    return 2 * PI * r;
+}
+
+// Fungsi untuk mencari luas
+double area(double r) {
+    return PI * pow(r, 2);
+}
+
+int main() {
+    double x1, y1, x2, y2;
+
+    cout << "Enter the coordinates of the center (x1, y1):" 
+         << "\nx1 = ";
+    cin >> x1;
+    cout << "y1 = ";
+    cin >> y1;
+
+    cout << "Enter the coordinates of a point on the circle (x2, y2):" 
+         << "\nx2 = ";
+    cin >> x2;
+    cout << "y2 = ";
+    cin >> y2;
+
+    double r = radius(x1, y1, x2, y2);
+    double d = 2 * r;
+    double c = circumference(r);
+    double a = area(r);
+
+    cout << "----------------------" 
+         << "\nOutput:" << endl;
+    cout << "Radius = " << r << endl;
+    cout << "Diameter = " << d << endl;
+    cout << "Circumference = " << c << endl;
+    cout << "Area = " << a << endl;
+
+    return 0;
+}
